@@ -6,7 +6,7 @@ function createCard(singer) {
 
     const text = document.createElement("p");
     text.textContent = singer.description;
-
+    
     const img = document.createElement("img");
     img.src = singer.pic;
     img.alt = singer.name;
@@ -15,7 +15,7 @@ function createCard(singer) {
 
     article.append(title, text, img);
 
-    return article;
+     return article;
 }
 
 function showCards(container, list) {
@@ -26,11 +26,8 @@ function showCards(container, list) {
     }
 }
 
-const scards = document.getElementById("cards");
-const currentYear = new Date().getFullYear();
-
-// הצגה ראשונית בטעינת הדף
-showCards(scards, singers);
+const scards = document.getElementById("cards")
+showCards(scards, singers)
 
 const btnAll = document.getElementById("btnAll");
 btnAll.addEventListener("click", () => {
@@ -40,29 +37,31 @@ btnAll.addEventListener("click", () => {
 const btnFemale = document.getElementById("btnFemale");
 btnFemale.addEventListener("click", () => {
     const females = singers.filter((singer) => singer.gender === "female");
-    showCards(scards, females);
+    showCards(scards, females)
 });
 
 const btnMale = document.getElementById("btnMale");
 btnMale.addEventListener("click", () => {
     const males = singers.filter((singer) => singer.gender === "male");
-    showCards(scards, males);
+    showCards(scards, males)
 });
+
+const currentYear = new Date().getFullYear();
 
 const btnYoung = document.getElementById("btnYoung");
-btnYoung.addEventListener("click", () => {
+btnYoung.addEventListener("click",() => {
     const young = singers.filter((singer) => currentYear - singer.year < 30);
-    showCards(scards, young);
-});
+    showCards(scards, young)
+} );
 
 const btnYoungFemale = document.getElementById("btnYoungFemale");
-btnYoungFemale.addEventListener("click", () => {
+btnYoungFemale.addEventListener("click",() => {
     const youngF = singers.filter((singer) => currentYear - singer.year < 30 && singer.gender === "female");
-    showCards(scards, youngF);
-});
+    showCards(scards, youngF)
+} );
 
 const btnYoungMale = document.getElementById("btnYoungMale");
-btnYoungMale.addEventListener("click", () => {
+btnYoungMale.addEventListener("click",() => {
     const youngM = singers.filter((singer) => currentYear - singer.year < 30 && singer.gender === "male");
-    showCards(scards, youngM);
-});
+    showCards(scards, youngM)
+} );
